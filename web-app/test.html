@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>Test Add Service</title></head>
+<body>
+    <h1>Test Add Service</h1>
+    <button onclick="test()">Click to Test</button>
+    <pre id="output"></pre>
+    
+    <script>
+    async function test() {
+        // First login
+        const loginResponse = await fetch('http://localhost:5001/api/login', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            credentials: 'include',
+            body: JSON.stringify({email: 'test@test.com', password: '123456'})
+        });
+        const loginResult = await loginResponse.json();
+        document.getElementById('output').innerHTML = 'Login: ' + JSON.stringify(loginResult, null, 2);
+        
+        if (loginResult.success) {
+            // Then add service
+            const serviceResponse = await fetch('http://localhost:5001/api/services', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                credentials: 'include',
+                body: JSON.stringify({
+                    service_name: 'ac repair',
+                    price_range: '$100',
+                    service_area: 'Test Area',
+                    description: 'Test Description'
+                })
+            });
+            const serviceResult = await serviceResponse.json();
+            document.getElementById('output').innerHTML += '\n\nAdd Service: ' + JSON.stringify(serviceResult, null, 2);
+        }
+    }
+    </script>
+</body>
+</html>
+
