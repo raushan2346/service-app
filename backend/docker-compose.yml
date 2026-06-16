@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  service-app:
+    build: .
+    container_name: service-marketplace-backend
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./serviceapp.db:/app/serviceapp.db
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your-production-secret-key-change-this
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/api/test"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

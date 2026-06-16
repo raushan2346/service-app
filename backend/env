@@ -1,0 +1,9 @@
+# Flask Configuration
+SECRET_KEY=your-production-secret-key-change-this
+FLASK_ENV=production
+
+# CORS Configuration
+ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,https://yourdomain.com
+
+# Session Configuration
+SESSION_COOKIE_SECURE=True

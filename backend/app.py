@@ -1,28 +1,33 @@
+import os
 from flask import Flask, request, jsonify, session, send_from_directory, send_file
 from flask_cors import CORS
 from flask_session import Session
 import sqlite3
 import hashlib
-import os
 import base64
 from datetime import datetime, timedelta
 import traceback
 
 app = Flask(__name__)
 
-app.config['SECRET_KEY'] = 'your-secret-key-change-this'
+# Use environment variables for configuration
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'your-secret-key-change-this')
 app.config['SESSION_TYPE'] = 'filesystem'
 app.config['SESSION_PERMANENT'] = False
 app.config['SESSION_USE_SIGNER'] = True
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
-app.config['SESSION_COOKIE_SECURE'] = False
+app.config['SESSION_COOKIE_SECURE'] = os.environ.get('SESSION_COOKIE_SECURE', 'False').lower() == 'true'
 
 UPLOAD_FOLDER = 'uploads'
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+# Configure CORS for production
+ALLOWED_ORIGINS = os.environ.get('ALLOWED_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000').split(',')
 Session(app)
-CORS(app, supports_credentials=True, origins=['http://localhost:3000', 'http://127.0.0.1:3000', 'http://localhost:5000', 'http://127.0.0.1:5000'])
+CORS(app, supports_credentials=True, origins=ALLOWED_ORIGINS)
+
+# ... (rest of your app.py code remains the same)
 
 def hash_password(password):
     return hashlib.sha256(password.encode()).hexdigest()
